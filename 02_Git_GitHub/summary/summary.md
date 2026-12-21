@@ -126,14 +126,66 @@ git pull origin main              # 최신 커밋을 가져와서 파일에도 �
 
 ### 실습 내용
 
-- 터미널로 수업용 폴더(`sesac/git-practice`) 만들고 `git init`
-- `test.md`, `about-me.md`를 만들어 add → commit 하면서 `git status` 변화 관찰
-- `about-me.md`를 조금씩 고치며 커밋 5개 쌓고 `git log --oneline`, `git diff 커밋1 커밋2`로 비교
-- VS Code 확장 **Git Graph**로 커밋 기록을 그래프로 확인
-- `.gitignore`에 `private-memo.txt`, `data/`, `*.env`를 적고 무시되는지 확인
-- GitHub에 원격 저장소를 만들고 `git remote add origin` → `git push origin main`
-- 포트폴리오 템플릿으로 내 저장소를 만들고 `git clone`, README의 Growth Log Before 작성 후 push
-- GitHub 웹에서 README를 직접 고친 뒤 `git pull origin main`으로 내 컴퓨터에 반영
+#### 1. Git 설치
+
+- `git --version`으로 설치 여부 확인
+- macOS는 Homebrew로 설치: `brew install git` (Windows는 git-scm.com에서 설치 파일 받기)
+- `git config --global`로 이름·이메일·기본 브랜치(`main`) 설정
+
+#### 2. 터미널로 수업용 폴더 만들기
+
+```bash
+cd ~
+mkdir sesac
+cd sesac
+mkdir git-practice
+cd git-practice
+pwd          # .../sesac/git-practice 로 끝나면 성공
+code .       # 이 폴더를 VS Code로 열기
+```
+
+#### 3. 첫 커밋 만들기
+
+- `git-practice` 폴더에서 `git init`으로 저장소 만들기 (`ls -al`로 `.git` 폴더 확인)
+- `about-me.md`에 이름과 관심 분야를 적고 저장
+- 단계마다 `git status`가 어떻게 바뀌는지 관찰
+
+```bash
+git status                          # Untracked files: about-me.md
+git add about-me.md
+git status                          # Changes to be committed
+git commit -m "자기소개 파일 추가"
+git status                          # nothing to commit, working tree clean → 성공
+```
+
+#### 4. 올리면 안 되는 파일 숨기기 (.gitignore)
+
+- `private-memo.txt`, `local.env`, `data/my-data.csv`를 만들기
+- `.gitignore`에 아래 내용을 적고 저장
+
+```
+private-memo.txt
+data/
+*.env
+```
+
+- `git status`에 `.gitignore`만 보이면 성공 (VS Code 탐색기에서는 무시된 파일이 회색으로 표시)
+- `git add .gitignore` → `git commit -m "docs: .gitignore 내용 추가"`
+
+#### 5. GitHub 원격 저장소와 포트폴리오 시작하기
+
+- **원격 저장소에 올리기(push)**
+  - GitHub에서 New repository로 `git-practice` 저장소 만들기 (README/.gitignore/license는 체크하지 않음)
+  - `git remote add origin 저장소주소` → `git remote -v`로 확인
+  - `git push origin main` (처음에는 브라우저 로그인 또는 PAT 필요)
+  - GitHub 웹에서 `about-me.md`, `.gitignore`는 보이고 `private-memo.txt`, `data/`는 안 보이는지 확인
+- **포트폴리오 저장소 가져오기(clone)**
+  - 포트폴리오 템플릿에서 Use this template → 내 저장소 만들기
+  - `~/sesac`에서 `git clone 저장소주소` (저장소 안에서 clone하지 않기)
+  - README의 Growth Log Before를 채우고 add → commit → push
+- **GitHub와 내 컴퓨터 맞추기(pull)**
+  - GitHub 웹에서 README를 직접 수정하고 커밋
+  - `git pull origin main`으로 내 컴퓨터에 반영
 
 ### 새롭게 알게 된 점
 
